@@ -11,6 +11,10 @@ inputs:
   gomod-go-version-updater-action-log-level:
     description: |
       Change the default INFO log level to: DEBUG, WARNING, ERROR or CRITICAL.
+  github-token-for-pr:
+    description: |
+      Github token to create PRs. Defaults to github.token
+    default: ${{ github.token }}
 runs:
   using: "composite"
   steps:
@@ -70,7 +74,7 @@ runs:
         fi
       shell: bash
       env:
-        GH_TOKEN: ${{ github.token }}
+        GH_TOKEN: ${{ inputs.github-token-for-pr }}
     - name: update go version and push branch
       run: |
         git fetch -p -P
@@ -151,7 +155,7 @@ runs:
           "${label_args[@]}"
       shell: bash
       env:
-        GH_TOKEN: ${{ github.token }}
+        GH_TOKEN: ${{ inputs.github-token-for-pr }}
     - uses: actions/setup-go@v6.0.0
       with:
         go-version: 'stable'
@@ -179,4 +183,4 @@ runs:
         git push origin ${GOMOD_GO_VERSION_UPDATER_ACTION_BRANCH} -f
       shell: bash
       env:
-        GH_TOKEN: ${{ github.token }}
+        GH_TOKEN: ${{ inputs.github-token-for-pr }}
